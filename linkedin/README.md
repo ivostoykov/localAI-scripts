@@ -45,3 +45,16 @@ On failure the result is `{ "error": "…" }`:
 
 - `!li-job Summarise this role and the salary.`
 - `!li-job Include the description and list the must-have requirements.`
+
+## [`li-profile`](li-profile.js)
+
+Open a personal profile at `https://www.linkedin.com/in/<profile-id>/`. Run either command in the sidebar.
+
+| Command | Behaviour |
+|---|---|
+| `/script li-profile` | Opens **Contact info**, reads the visible text and clicks **Dismiss** when available. |
+| `/script li-profile {"contact-info":false}` | Skips the dialogue and omits `contactInfo`. |
+
+The result includes `name`, `level` (connection degree), `position` and `about`. If LinkedIn has yet to load the first Experience entry, `position` uses the profile headline. Missing details are empty strings. An unsupported page or missing profile name returns an `error` instead.
+
+By default, `contactInfo` contains up to 20,000 characters and may include private details. Check the result before sending it to a model. If the English **Contact info** control or its panel is unavailable, `contactInfo` is empty.

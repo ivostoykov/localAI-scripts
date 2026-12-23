@@ -47,6 +47,7 @@ Each file starts with a comment block:
 | Folder | Scripts | |
 |---|---|---|
 | [linkedin](linkedin/) | `li-job` | Job adverts: company, title, contact, description |
+| [linkedin](linkedin/#li-profile) | `li-profile` | Personal profile, including contact details by default |
 
 ## Caveats
 
